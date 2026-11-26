@@ -14,6 +14,7 @@ from app.core.database import Base
 from app.models.base import TimestampMixin
 
 if TYPE_CHECKING:
+    from app.models.order import Order
     from app.models.shop import Shop
     from app.models.subscription import Subscription
 
@@ -58,7 +59,7 @@ class User(Base, TimestampMixin):
     )
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
 
-    # ---------- İlişkiler ----------
+       # ---------- İlişkiler ----------
     subscriptions: Mapped[list["Subscription"]] = relationship(
         back_populates="user",
         cascade="all, delete-orphan",
@@ -66,6 +67,10 @@ class User(Base, TimestampMixin):
     )
     owned_shops: Mapped[list["Shop"]] = relationship(
         back_populates="owner",
+        lazy="selectin",
+    )
+    orders: Mapped[list["Order"]] = relationship(
+        back_populates="user",
         lazy="selectin",
     )
 

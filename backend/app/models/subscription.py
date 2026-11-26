@@ -16,6 +16,7 @@ from app.core.database import Base
 from app.models.base import TimestampMixin
 
 if TYPE_CHECKING:
+    from app.models.order import Order
     from app.models.user import User
 
 
@@ -78,8 +79,12 @@ class Subscription(Base, TimestampMixin):
         index=True,
     )
 
-    # ---------- İlişkiler ----------
+        # ---------- İlişkiler ----------
     user: Mapped["User"] = relationship(back_populates="subscriptions")
+    orders: Mapped[list["Order"]] = relationship(
+        back_populates="subscription",
+        lazy="selectin",
+    )
 
     def __repr__(self) -> str:
         return (

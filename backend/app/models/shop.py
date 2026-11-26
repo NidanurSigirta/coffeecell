@@ -16,6 +16,7 @@ from app.core.database import Base
 from app.models.base import TimestampMixin
 
 if TYPE_CHECKING:
+    from app.models.order import Order
     from app.models.product import Product
     from app.models.user import User
 
@@ -77,11 +78,15 @@ class Shop(Base, TimestampMixin):
         index=True,
     )
 
-    # ---------- İlişkiler ----------
+       # ---------- İlişkiler ----------
     owner: Mapped["User | None"] = relationship(back_populates="owned_shops")
     products: Mapped[list["Product"]] = relationship(
         back_populates="shop",
         cascade="all, delete-orphan",
+        lazy="selectin",
+    )
+    orders: Mapped[list["Order"]] = relationship(
+        back_populates="shop",
         lazy="selectin",
     )
 
