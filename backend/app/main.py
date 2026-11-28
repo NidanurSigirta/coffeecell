@@ -63,3 +63,8 @@ def root():
 @app.get("/health", tags=["Health"])
 def health_check():
     return {"status": "healthy"}
+
+# ---------- API v1 Routers ----------
+from app.api.v1.auth import router as auth_router
+
+app.include_router(auth_router, prefix="/api/v1")

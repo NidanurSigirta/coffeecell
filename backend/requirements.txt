@@ -17,5 +17,8 @@ asyncpg==0.30.0
 alembic==1.14.0
 geoalchemy2==0.17.0
 
+# --- Auth ---
+pyjwt==2.10.0
+
 # --- Logging ---
 structlog==24.4.0
