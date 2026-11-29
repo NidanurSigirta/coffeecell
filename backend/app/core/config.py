@@ -22,6 +22,10 @@ class Settings(BaseSettings):
         # QR HMAC
     qr_hmac_secret: str = "change-me-hmac-secret"
 
+        # OpenAI
+    openai_api_key: str = "sk-not-set"
+    ai_model: str = "gpt-4o-mini"
+
     # ---------- Auth / JWT ----------
     jwt_secret_key: str = "change-me-in-production-use-openssl-rand-hex-32"
     jwt_algorithm: str = "HS256"
