@@ -18,6 +18,9 @@ alembic==1.14.0
 geoalchemy2==0.17.0
 shapely==2.0.6
 
+# --- QR Code ---
+qrcode[pil]==8.0
+
 # --- Auth ---
 pyjwt==2.10.0
 

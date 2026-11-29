@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     # CORS
     cors_origins: str = "http://localhost:5173,http://localhost:3000"
 
+        # QR HMAC
+    qr_hmac_secret: str = "change-me-hmac-secret"
+
     # ---------- Auth / JWT ----------
     jwt_secret_key: str = "change-me-in-production-use-openssl-rand-hex-32"
     jwt_algorithm: str = "HS256"
