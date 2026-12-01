@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { LoginPage } from './pages/LoginPage';
 import { HomePage } from './pages/HomePage';
 import { ShopsPage } from './pages/ShopsPage';
+import { ShopDetailPage } from './pages/ShopDetailPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
 export default function App() {
@@ -22,6 +23,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <ShopsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/shops/:shopId"
+          element={
+            <ProtectedRoute>
+              <ShopDetailPage />
             </ProtectedRoute>
           }
         />
