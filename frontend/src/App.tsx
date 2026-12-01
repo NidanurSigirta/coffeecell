@@ -3,6 +3,7 @@ import { LoginPage } from './pages/LoginPage';
 import { HomePage } from './pages/HomePage';
 import { ShopsPage } from './pages/ShopsPage';
 import { ShopDetailPage } from './pages/ShopDetailPage';
+import { ChatPage } from './pages/ChatPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
 export default function App() {
@@ -31,6 +32,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <ShopDetailPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/chat"
+          element={
+            <ProtectedRoute>
+              <ChatPage />
             </ProtectedRoute>
           }
         />
